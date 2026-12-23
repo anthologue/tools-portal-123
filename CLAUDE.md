@@ -11,7 +11,8 @@ Update this list as files are added.
 
 - `CLAUDE.md`: this file, at the top level
 - `index.html`: the homepage
-- `css/style.css`: styles shared by every page, including both themes' colors
+- `css/style.css`: the visual design shared by every page, including both themes' colors
+- `fonts/`: the Lexend font and its license
 - `js/theme.js`: the light/dark theme switch, shared by every page
 - `tools/robot-arm/`: the Robot Arm Reach tool (its page, styles and script)
 
@@ -32,12 +33,16 @@ A web portal where high school students try out small robotics tools.
 - **Getting back:** every tool page has a "Back to all tools" link at the top.
 - **Adding a tool later:** create a folder for it under `tools/` (for example `tools/robot-arm/`), then add its card to the homepage.
 
+### Visual design
+
+"Robot kit": big shapes, rounded corners and bold headings in the Lexend font, with a yellow band at the top of every page and blue for links and buttons. Use the named colors in `css/style.css` instead of adding new ones.
+
 ### Phases
 
 Finish one phase before starting the next, and ask before starting a new one.
 
 **Phase 1: the portal and its first tool**
-- [x] Portal: homepage, light/dark theme switch, and tool cards that open and close. Styling is neutral until a visual design is chosen.
+- [x] Portal: homepage, light/dark theme switch, and tool cards that open and close.
 - [x] First tool: Robot Arm Reach.
   - In: two arm lengths and two joint angles.
   - Out: a live drawing of the arm, the position of its tip, and the math steps in plain language.

@@ -67,7 +67,9 @@
     const elbowEnd = { x: elbowPoint.x, y: -elbowPoint.y };
     const tipEnd = { x: tip.x, y: -tip.y };
 
-    setAttributes(byId("upper-arm"), { x2: elbowEnd.x, y2: elbowEnd.y });
+    for (const line of document.querySelectorAll(".upper-arm")) {
+      setAttributes(line, { x2: elbowEnd.x, y2: elbowEnd.y });
+    }
     setAttributes(byId("forearm"), {
       x1: elbowEnd.x, y1: elbowEnd.y, x2: tipEnd.x, y2: tipEnd.y,
     });
@@ -102,10 +104,12 @@
     const { direction, elbowPoint, forePart, tip } = found;
     drawArm(found);
 
-    const position = `x = ${show(tip.x, 1)} cm, y = ${show(tip.y, 1)} cm`;
-    byId("result").textContent = position;
+    const x = show(tip.x, 1) + " cm";
+    const y = show(tip.y, 1) + " cm";
+    byId("result-x").textContent = x;
+    byId("result-y").textContent = y;
     byId("drawing").setAttribute(
-      "aria-label", "Drawing of the robot arm. Tip at " + position
+      "aria-label", `Drawing of the robot arm. Tip at x = ${x}, y = ${y}`
     );
     byId("step-direction").textContent =
       `${show(arm.shoulder, 0)}° + ${showAdded(arm.elbow, 0, "°")}` +

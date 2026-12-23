@@ -11,96 +11,109 @@
   <script src="robot-arm.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-name" href="../../index.html">Robotics Tools</a>
-    <button class="theme-toggle" type="button" hidden>Switch to dark theme</button>
+  <header class="band">
+    <div class="site-header wrap">
+      <a class="site-name" href="../../index.html">Robotics Tools</a>
+      <button class="theme-toggle" type="button" hidden>Switch to dark theme</button>
+    </div>
   </header>
 
   <main>
-    <a class="back-link" href="../../index.html">Back to all tools</a>
-    <h1>Robot Arm Reach</h1>
-    <p>This robot arm has two parts and two joints. Change the lengths and angles to see where its tip ends up.</p>
-    <noscript><p>This tool needs JavaScript, which is turned off in your browser.</p></noscript>
-
-    <div class="arm-layout">
-      <div class="arm-view">
-        <!-- One unit in the drawing is 1 cm. robot-arm.js adds the grid and moves the arm. -->
-        <svg id="drawing" viewBox="-320 -320 640 640" role="img" aria-label="Drawing of the robot arm">
-          <path id="reach" fill-rule="evenodd"/>
-          <g id="grid"></g>
-          <path id="guides"/>
-          <line id="upper-arm" x1="0" y1="0"/>
-          <line id="forearm"/>
-          <circle id="shoulder-joint" class="joint" r="9"/>
-          <circle id="elbow-joint" class="joint" r="9"/>
-          <circle id="tip" r="11"/>
-        </svg>
-        <p class="result">Tip position: <output id="result"></output></p>
-      </div>
-
-      <div>
-        <h2>Set up the arm</h2>
-        <form id="controls">
-          <div class="control">
-            <label id="upper-label" for="upper-number">Upper arm length (cm)</label>
-            <div class="control-inputs">
-              <input id="upper-slider" type="range" min="20" max="150" step="1" value="100" autocomplete="off" aria-labelledby="upper-label">
-              <input id="upper-number" type="number" min="20" max="150" step="1" value="100" autocomplete="off">
-            </div>
-          </div>
-          <div class="control">
-            <label id="fore-label" for="fore-number">Forearm length (cm)</label>
-            <div class="control-inputs">
-              <input id="fore-slider" type="range" min="20" max="150" step="1" value="80" autocomplete="off" aria-labelledby="fore-label">
-              <input id="fore-number" type="number" min="20" max="150" step="1" value="80" autocomplete="off">
-            </div>
-          </div>
-          <div class="control">
-            <label id="shoulder-label" for="shoulder-number">Shoulder angle (degrees)</label>
-            <p id="shoulder-hint" class="hint">0° points right. Positive angles turn counterclockwise.</p>
-            <div class="control-inputs">
-              <input id="shoulder-slider" type="range" min="-180" max="180" step="1" value="30" autocomplete="off" aria-labelledby="shoulder-label" aria-describedby="shoulder-hint">
-              <input id="shoulder-number" type="number" min="-180" max="180" step="1" value="30" autocomplete="off" aria-describedby="shoulder-hint">
-            </div>
-          </div>
-          <div class="control">
-            <label id="elbow-label" for="elbow-number">Elbow angle (degrees)</label>
-            <p id="elbow-hint" class="hint">0° keeps the arm straight. This is the bend away from the upper arm.</p>
-            <div class="control-inputs">
-              <input id="elbow-slider" type="range" min="-150" max="150" step="1" value="60" autocomplete="off" aria-labelledby="elbow-label" aria-describedby="elbow-hint">
-              <input id="elbow-number" type="number" min="-150" max="150" step="1" value="60" autocomplete="off" aria-describedby="elbow-hint">
-            </div>
-          </div>
-          <button type="reset">Reset</button>
-        </form>
+    <div class="band">
+      <div class="tool-intro wrap">
+        <a class="back-link" href="../../index.html">Back to all tools</a>
+        <h1>Robot Arm Reach</h1>
+        <p>This robot arm has two parts and two joints. Change the lengths and angles to see where its tip ends up.</p>
       </div>
     </div>
 
-    <h2>Reading the drawing</h2>
-    <ul>
-      <li>The thick line is the upper arm. It turns at the shoulder, in the center.</li>
-      <li>The thinner colored line is the forearm. It turns at the elbow.</li>
-      <li>The ring is the tip. The dashed lines show how far across and how far up it is.</li>
-      <li>The shaded area is everywhere the tip can reach with these two lengths.</li>
-    </ul>
+    <div class="wrap">
+      <noscript><p>This tool needs JavaScript, which is turned off in your browser.</p></noscript>
 
-    <h2>How it works</h2>
-    <p>Each part of the arm is the long side of a right triangle. <strong>Cosine</strong> (cos) tells you how much of its length goes across, and <strong>sine</strong> (sin) tells you how much goes up. Add the two parts together to find the tip.</p>
-    <ol class="steps">
-      <li>
-        <strong>Find the forearm's direction.</strong> The elbow angle starts from the upper arm, so add the two angles.
-        <span id="step-direction" class="sum"></span>
-      </li>
-      <li>
-        <strong>Find how far across the tip is (x).</strong> Negative means left of the shoulder.
-        <span id="step-x" class="sum"></span>
-      </li>
-      <li>
-        <strong>Find how far up the tip is (y).</strong> Negative means below the shoulder.
-        <span id="step-y" class="sum"></span>
-      </li>
-    </ol>
-    <p>The numbers shown are rounded, so the last digit may be slightly off if you add them yourself. If you use a calculator, set it to degrees.</p>
+      <div class="arm-layout">
+        <div class="arm-view">
+          <!-- One unit in the drawing is 1 cm. robot-arm.js adds the grid and moves the arm. -->
+          <svg id="drawing" viewBox="-320 -320 640 640" role="img" aria-label="Drawing of the robot arm">
+            <path id="reach" fill-rule="evenodd"/>
+            <g id="grid"></g>
+            <path id="guides"/>
+            <line class="upper-arm edge" x1="0" y1="0"/>
+            <line class="upper-arm" x1="0" y1="0"/>
+            <line id="forearm"/>
+            <circle id="shoulder-joint" class="joint" r="15"/>
+            <circle id="elbow-joint" class="joint" r="14"/>
+            <circle id="tip" r="12"/>
+          </svg>
+          <div class="result">
+            <p>Tip, across (x) <output id="result-x"></output></p>
+            <p>Tip, up (y) <output id="result-y"></output></p>
+          </div>
+        </div>
+
+        <div class="arm-setup">
+          <h2>Set up the arm</h2>
+          <form id="controls">
+            <div class="control">
+              <label id="upper-label" for="upper-number">Upper arm length (cm)</label>
+              <div class="control-inputs">
+                <input id="upper-slider" type="range" min="20" max="150" step="1" value="100" autocomplete="off" aria-labelledby="upper-label">
+                <input id="upper-number" type="number" min="20" max="150" step="1" value="100" autocomplete="off">
+              </div>
+            </div>
+            <div class="control">
+              <label id="fore-label" for="fore-number">Forearm length (cm)</label>
+              <div class="control-inputs">
+                <input id="fore-slider" type="range" min="20" max="150" step="1" value="80" autocomplete="off" aria-labelledby="fore-label">
+                <input id="fore-number" type="number" min="20" max="150" step="1" value="80" autocomplete="off">
+              </div>
+            </div>
+            <div class="control">
+              <label id="shoulder-label" for="shoulder-number">Shoulder angle (degrees)</label>
+              <p id="shoulder-hint" class="hint">0° points right. Positive angles turn counterclockwise.</p>
+              <div class="control-inputs">
+                <input id="shoulder-slider" type="range" min="-180" max="180" step="1" value="30" autocomplete="off" aria-labelledby="shoulder-label" aria-describedby="shoulder-hint">
+                <input id="shoulder-number" type="number" min="-180" max="180" step="1" value="30" autocomplete="off" aria-describedby="shoulder-hint">
+              </div>
+            </div>
+            <div class="control">
+              <label id="elbow-label" for="elbow-number">Elbow angle (degrees)</label>
+              <p id="elbow-hint" class="hint">0° keeps the arm straight. This is the bend away from the upper arm.</p>
+              <div class="control-inputs">
+                <input id="elbow-slider" type="range" min="-150" max="150" step="1" value="60" autocomplete="off" aria-labelledby="elbow-label" aria-describedby="elbow-hint">
+                <input id="elbow-number" type="number" min="-150" max="150" step="1" value="60" autocomplete="off" aria-describedby="elbow-hint">
+              </div>
+            </div>
+            <button type="reset">Reset</button>
+          </form>
+        </div>
+      </div>
+
+      <h2>Reading the drawing</h2>
+      <ul class="reading-list">
+        <li>The thick line is the upper arm. It turns at the shoulder, in the center.</li>
+        <li>The thinner colored line is the forearm. It turns at the elbow.</li>
+        <li>The ring is the tip. The dashed lines show how far across and how far up it is.</li>
+        <li>The shaded area is everywhere the tip can reach with these two lengths.</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p class="how-text">Each part of the arm is the long side of a right triangle. <strong>Cosine</strong> (cos) tells you how much of its length goes across, and <strong>sine</strong> (sin) tells you how much goes up. Add the two parts together to find the tip.</p>
+      <ol class="steps">
+        <li>
+          <strong>Find the forearm's direction.</strong> The elbow angle starts from the upper arm, so add the two angles.
+          <span id="step-direction" class="sum"></span>
+        </li>
+        <li>
+          <strong>Find how far across the tip is (x).</strong> Negative means left of the shoulder.
+          <span id="step-x" class="sum"></span>
+        </li>
+        <li>
+          <strong>Find how far up the tip is (y).</strong> Negative means below the shoulder.
+          <span id="step-y" class="sum"></span>
+        </li>
+      </ol>
+      <p class="how-text note">The numbers shown are rounded, so the last digit may be slightly off if you add them yourself. If you use a calculator, set it to degrees.</p>
+    </div>
   </main>
 </body>
 </html>

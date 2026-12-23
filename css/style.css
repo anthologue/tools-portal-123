@@ -1,20 +1,39 @@
-/* Shared by every page. Colors are named here once per theme. */
+/* Shared by every page. The look is "Robot kit": big shapes, rounded corners, bold headings. */
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/lexend.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Colors are named here once per theme. */
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --surface: #f5f5f5;
-  --text: #222222;
-  --link: #1a4f8b;
-  --border: #767676;
+  --surface: #f2f2f5;
+  --text: #1e1e24;
+  --quiet-text: #55555f;
+  --line: #d9d9df;
+  --border: #7a7a86;
+  --link: #2546c9;
+  --on-link: #ffffff;
+  --band: #ffc914;
+  --band-text: #1e1e24;
+  --arm: #ffc914;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #1b1b1b;
-  --surface: #2a2a2a;
-  --text: #eeeeee;
-  --link: #9cc7f5;
-  --border: #8c8c8c;
+  --background: #17171c;
+  --surface: #25252d;
+  --text: #f4f4f7;
+  --quiet-text: #bdbdc9;
+  --line: #40404c;
+  --border: #8c8c9a;
+  --link: #a9bbff;
+  --on-link: #17171c;
+  --band: #3b3000;
+  --band-text: #ffdf66;
 }
 
 * {
@@ -23,10 +42,32 @@
 
 body {
   margin: 0;
+  padding-bottom: 3rem;
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  font-family: "Lexend", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 3rem 0 1rem;
+  font-size: 1.75rem;
+}
+
+strong {
+  font-weight: 600;
 }
 
 a {
@@ -38,11 +79,25 @@ a {
   outline-offset: 2px;
 }
 
-.site-header,
-main {
-  max-width: 64rem;
+/* Centers content and keeps it off the screen edges. */
+.wrap {
+  max-width: 72.5rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0 1.5rem;
+}
+
+/* The full-width colored strip at the top of every page. */
+.band {
+  background: var(--band);
+  color: var(--band-text);
+}
+
+.band a {
+  color: inherit;
+}
+
+.band :focus-visible {
+  outline-color: currentColor;
 }
 
 .site-header {
@@ -50,7 +105,9 @@ main {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 .site-name,
@@ -60,27 +117,79 @@ main {
 }
 
 .site-name {
-  color: var(--text);
-  font-weight: bold;
+  font-size: 1.125rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
 button {
   min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
-  background: var(--surface);
-  color: var(--text);
+  padding: 0.5rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--link);
+  color: var(--on-link);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.theme-toggle {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* Top of a tool page: back link, name and introduction. */
+.tool-intro {
+  padding-bottom: 2.25rem;
+}
+
+.tool-intro p {
+  max-width: 38em;
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+}
+
+/* Homepage */
+.home-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 3rem;
+}
+
+.home-intro {
+  flex: 1.2 1 18rem;
+  align-self: center;
+  padding: 1.5rem 0 2rem;
+}
+
+.home-intro h1 {
+  font-size: clamp(3rem, 7.4vw, 6rem);
+  line-height: 1;
+}
+
+.home-intro p {
+  max-width: 24em;
+  margin: 1.25rem 0 0;
+  font-size: 1.25rem;
+}
+
+.home-robot {
+  display: block;
+  flex: 1 1 18rem;
+  min-width: 0;
 }
 
 /* As many equal columns as fit: one on a phone, more on wider screens. */
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -89,17 +198,25 @@ button {
 .tool-card {
   display: block;
   height: 100%;
-  padding: 1.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
+  padding: 1.5rem;
+  border-radius: 1.75rem;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
 }
 
+.tool-card svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
 .tool-name {
   display: block;
+  margin-bottom: 0.5rem;
   color: var(--link);
-  font-weight: bold;
+  font-size: 1.5rem;
+  font-weight: 600;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
