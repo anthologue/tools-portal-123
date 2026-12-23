@@ -1,0 +1,96 @@
+/* Shared by every page. Colors are named here once per theme. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f5f5f5;
+  --text: #222222;
+  --link: #1a4f8b;
+  --border: #767676;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1b1b1b;
+  --surface: #2a2a2a;
+  --text: #eeeeee;
+  --link: #9cc7f5;
+  --border: #8c8c8c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.site-header,
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.site-name,
+.back-link {
+  display: inline-block;
+  padding: 0.625rem 0;
+}
+
+.site-name {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.theme-toggle {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* As many equal columns as fit: one on a phone, more on wider screens. */
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-card {
+  display: block;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+}
