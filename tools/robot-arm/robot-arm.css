@@ -1,0 +1,165 @@
+/* Styles only the Robot Arm Reach tool needs. Colors come from css/style.css. */
+.arm-layout {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+.arm-view {
+  background: var(--background);
+}
+
+#drawing {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+}
+
+.result {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+/* Wide screens: drawing beside the controls. */
+@media (min-width: 40rem) {
+  .arm-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .arm-layout h2 {
+    margin-top: 0;
+  }
+}
+
+/* Phones held upright: keep the drawing in sight while using the sliders. */
+@media (max-width: 39.99rem) and (min-height: 30rem) {
+  .arm-view {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  #drawing {
+    height: 40vh;
+  }
+
+  /* Keeps the tip position on one line, so the page doesn't jump. */
+  .result {
+    font-size: 1rem;
+  }
+
+  #controls input,
+  #controls button {
+    scroll-margin-top: calc(40vh + 5rem);
+  }
+}
+
+.control {
+  margin-bottom: 1rem;
+}
+
+.control label {
+  font-weight: bold;
+}
+
+.hint {
+  margin: 0;
+}
+
+.control-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.control-inputs input {
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+.control-inputs input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--link);
+}
+
+.control-inputs input[type="number"] {
+  width: 5.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.steps li {
+  margin-bottom: 1rem;
+}
+
+.sum {
+  display: block;
+}
+
+/* Parts of the drawing */
+#reach {
+  fill: var(--link);
+  fill-opacity: 0.15;
+}
+
+#grid line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-opacity: 0.35;
+}
+
+#grid .axis {
+  stroke-opacity: 1;
+}
+
+#grid text {
+  fill: var(--text);
+  font-size: 22px;
+}
+
+#guides {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+#upper-arm,
+#forearm {
+  stroke-linecap: round;
+}
+
+#upper-arm {
+  stroke: var(--text);
+  stroke-width: 14;
+}
+
+#forearm {
+  stroke: var(--link);
+  stroke-width: 8;
+}
+
+.joint {
+  fill: var(--background);
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+#tip {
+  fill: var(--background);
+  stroke: var(--link);
+  stroke-width: 5;
+}
+
+/* The drawing shrinks on phones, so its numbers are made larger to match. */
+@media (max-width: 39.99rem) {
+  #grid text {
+    font-size: 30px;
+  }
+}

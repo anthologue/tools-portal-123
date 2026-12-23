@@ -13,7 +13,7 @@ Update this list as files are added.
 - `index.html`: the homepage
 - `css/style.css`: styles shared by every page, including both themes' colors
 - `js/theme.js`: the light/dark theme switch, shared by every page
-- `tools/tool-1/index.html`: placeholder tool page, until the first real tool replaces it
+- `tools/robot-arm/`: the Robot Arm Reach tool (its page, styles and script)
 
 ## Key Requirements
 
@@ -37,8 +37,8 @@ A web portal where high school students try out small robotics tools.
 Finish one phase before starting the next, and ask before starting a new one.
 
 **Phase 1: the portal and its first tool**
-- [x] Portal: homepage, light/dark theme switch, and a placeholder tool card that opens and closes. Styling is neutral until a visual design is chosen.
-- [ ] First tool: Robot Arm Reach, replacing the placeholder.
+- [x] Portal: homepage, light/dark theme switch, and tool cards that open and close. Styling is neutral until a visual design is chosen.
+- [x] First tool: Robot Arm Reach.
   - In: two arm lengths and two joint angles.
   - Out: a live drawing of the arm, the position of its tip, and the math steps in plain language.
 
