@@ -16,6 +16,10 @@ Update this list as files are added.
 - `js/theme.js`: the light/dark theme switch, shared by every page
 - `tools/robot-arm/`: the Robot Arm Reach tool (its page, styles and script)
 
+### Version numbers
+
+Pages load style and script files with a version number, such as `style.css?v=2`, so browsers don't keep using an old saved copy. Whenever a `.css` or `.js` file changes, raise the number on every link in every page. Use the same number everywhere, including on new pages.
+
 ## Key Requirements
 
 1. Every page must be responsive and work on desktop, tablet and phone.
